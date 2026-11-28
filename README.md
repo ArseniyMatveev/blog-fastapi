@@ -77,40 +77,6 @@ Backend разделён на слои: маршруты (`api/routes`) вызы
 
 Frontend разделён на слои: `pages` → `features/*/hooks` → `api/*`. UI не делает запросы напрямую, `api/*` не знает про UI, все запросы типизированы DTO из `api/types.ts`. Каждый экран обрабатывает `loading / error / empty / success`.
 
-Модель данных:
-
-```mermaid
-erDiagram
-    USERS ||--o{ POSTS : "author_id"
-    USERS ||--o{ COMMENTS : "author_id"
-    POSTS ||--o{ COMMENTS : "post_id"
-
-    USERS {
-        string id PK
-        string username UK
-        string email UK
-        string hashed_password
-        datetime created_at
-    }
-    POSTS {
-        string id PK
-        string title
-        text content
-        bool published
-        string author_id FK
-        datetime created_at
-    }
-    COMMENTS {
-        string id PK
-        text text
-        string post_id FK
-        string author_id FK
-        datetime created_at
-    }
-```
-
-`id` — UUID, `created_at` — `server_default=func.now()`, каскадное удаление (`ON DELETE CASCADE`) для постов и комментариев.
-
 Аутентификация: JWT (HS256, TTL 30 минут) хранится в Zustand + `localStorage`; Axios-интерцептор добавляет `Authorization: Bearer`, при старте сессия проверяется через `GET /users/me`, на `401` токен очищается.
 
 ## Запуск
