@@ -20,7 +20,6 @@ class UserRepository:
             select(UserORM).where(UserORM.username == username)
         ).first()
 
-    # УЗНАТЬ ЧТО ОНА ДЕЛАЕТ
     def list(self, offset: int = 0, limit: int = 100) -> list[UserORM]:
         stmt = (
             select(UserORM)
